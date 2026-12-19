@@ -1,0 +1,22 @@
+{
+  "_comment": "Experiment grid. 'shared' = hyper-parameters identical for every learned method (same optimiser budget: iters x batch_graphs training graphs). 'methods' maps a method name to the overrides that define it.",
+  "shared": {"iters": 500, "batch_graphs": 32, "hidden": 64, "layers": 3, "lr_ppo": 0.001, "lr_gap": 0.001, "n_range": [24, 64]},
+  "methods": {
+    "ppo_gnn":    {"kind": "ppo", "use_gnn": true,  "use_pool_ctx": true,  "mask_actions": true},
+    "ppo_mlp":    {"kind": "ppo", "use_gnn": false, "use_pool_ctx": true,  "mask_actions": true},
+    "ppo_noctx":  {"kind": "ppo", "use_gnn": true,  "use_pool_ctx": false, "mask_actions": true},
+    "ppo_nomask": {"kind": "ppo", "use_gnn": true,  "use_pool_ctx": true,  "mask_actions": false},
+    "gap":        {"kind": "gap"}
+  },
+  "experiments": {
+    "main_k4": {"k": 4, "eps": 0.1, "lam": 20.0, "seeds": [0, 1, 2, 3, 4],
+                "methods": ["ppo_gnn", "ppo_mlp", "ppo_noctx", "ppo_nomask", "gap"]},
+    "main_k2": {"k": 2, "eps": 0.1, "lam": 20.0, "seeds": [0, 1, 2],
+                "methods": ["ppo_gnn", "ppo_mlp", "gap"]},
+    "lam_0":   {"k": 4, "eps": 0.5, "lam": 0.0,   "seeds": [0, 1, 2], "methods": ["ppo_gnn"]},
+    "lam_2":   {"k": 4, "eps": 0.5, "lam": 2.0,   "seeds": [0, 1, 2], "methods": ["ppo_gnn"]},
+    "lam_10":  {"k": 4, "eps": 0.5, "lam": 10.0,  "seeds": [0, 1, 2], "methods": ["ppo_gnn"]},
+    "lam_50":  {"k": 4, "eps": 0.5, "lam": 50.0,  "seeds": [0, 1, 2], "methods": ["ppo_gnn"]},
+    "lam_250": {"k": 4, "eps": 0.5, "lam": 250.0, "seeds": [0, 1, 2], "methods": ["ppo_gnn"]}
+  }
+}
